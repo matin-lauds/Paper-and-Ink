@@ -1,46 +1,77 @@
 # Editorial UI Design
 
-[简体中文](README.md) · English
+[简体中文](README.md) · **English**
 
-Create bright editorial application interfaces with classical serif typography, porcelain-silver canvases, translucent cards, crisp rims and restrained charcoal accents. No specific framework, paid font or external design service is required.
+A light design system for preferences, personal workspaces and content management. Serif headings, a bounded reading column and fine dividers let readers scan sections before reading the description and control for each setting.
 
-## Install and use
+[Sample markup](editorial-ui-design/assets/demo.html) · [Stylesheet](editorial-ui-design/assets/editorial.css) · [Design system](editorial-ui-design/references/design-system.md) · [Acceptance checklist](editorial-ui-design/references/acceptance.md)
 
-Clone or download this repository, then copy the `editorial-ui-design/` directory into your agent's skills directory. In an Agent Skills-compatible environment, ask it to use **editorial-ui-design**. For other tools, provide `SKILL.md` and its referenced files as context. Example prompt:
+## Preview Paper & Ink
 
-> Use editorial-ui-design to restyle the account settings and associated controls in this app. Preserve functionality and content, match the established components, and check the result at 390px, 768px and 1440px.
+```sh
+git clone https://github.com/matin-lauds/editorial-ui-design.git
+cd editorial-ui-design
+```
 
-Open `editorial-ui-design/assets/demo.html` locally in a browser for a dependency-free sample, or use the prefixed CSS and semantic markup as a starting point. The package supplies design guidance and illustrative code; it does not automatically edit a target application.
+Open `editorial-ui-design/assets/demo.html` directly. The example uses HTML and CSS with system fonts. It requires no build, JavaScript or external service. The workspace is fictional and the controls have no persistence layer.
 
-## Design language
+- Tab to **Skip to content** and press Enter to bypass navigation. Follow **Adjust preferences** to the settings group.
+- Change **Reading layout** and toggle **Weekly summary**. Inspect focus and alignment. These controls have no effect on a real account.
+- Narrow the window and observe how navigation, paired cards and trailing actions adapt. With transparency disabled, headings and controls should remain easy to distinguish.
 
-| Layer | Pattern |
+## Reuse a settings group
+
+Place [editorial.css](editorial-ui-design/assets/editorial.css) next to the example HTML or adjust the stylesheet path. Put `.editorial` on the outer container and use the `ed-` classes inside it.
+
+```html
+<link rel="stylesheet" href="./editorial.css">
+<main class="editorial" lang="en">
+  <section class="ed-card" aria-labelledby="reading">
+    <h2 id="reading">Reading preferences</h2>
+    <div class="ed-row">
+      <label for="spacing">Paragraph spacing</label>
+      <select class="ed-field" id="spacing">
+        <option>Comfortable</option>
+        <option>Compact</option>
+      </select>
+    </div>
+    <div class="ed-row">
+      <label for="weekly">Receive a weekly summary</label>
+      <input id="weekly" type="checkbox">
+    </div>
+  </section>
+</main>
+```
+
+Adjacent `.ed-row` elements get a fine divider. Use `.ed-stack` for successive groups and `.ed-grid` for paired cards. The application handles saving, recovery from errors and disabled states.
+
+## Design values
+
+| Layer | Default and purpose |
 | --- | --- |
-| Canvas | #F5F6F8, luminous cool-white appearance |
-| Ink | #2E3036, strong #22242A, secondary #566163 |
-| Typography | Times New Roman / Chinese Song-style serif, 16px body, 32–40px title, 20px section headings |
-| Layout | Floating 224px navigation, 20px outer inset, aligned workspace capped around 1060px |
-| Surfaces | 26px cards, 30px outer chrome, nested 14px controls, pill actions |
-| Material | Pale glass, white specular inset rims and low-opacity layered shadows; one blur layer per stack |
-| Responsive | Single-column cards and compact navigation below 760px; wrap actions and preserve readability |
-| Accessible | Visible keyboard focus, readable ink, high contrast/solid material fallbacks, native controls and semantic landmarks |
+| Typography | Times New Roman with Chinese serif fallbacks. Body text is 16 px, page headings 32–40 px and section headings 20 px. |
+| Color | `--ed-canvas` is `#F5F6F8`, `--ed-ink` is `#2E3036`, strong text is `#22242A` and secondary text is `#566163`. |
+| Navigation and content | `.ed-shell` uses a 224 px navigation column, a 28 px gap and a content column capped at 1060 px. |
+| Geometry | Navigation, cards and fields use 30, 26 and 14 px radii respectively. `--ed-gap` and `--ed-padding` adapt to viewport width. |
+| Surfaces | Solid backgrounds work by default. Supporting browsers add translucency and blur. Keep highlights on outer surfaces and use spacing and dividers inside. |
 
-## Integration
+Override `--ed-` variables on `.editorial` to match an existing brand. Preserve native semantics, event handlers and data bindings. Avoid stacking blur inside cards and verify font licenses before introducing new typefaces.
 
-1. Audit the target app's tokens, layouts, fonts and interaction components.
-2. Map its own primitives to the token values and keep any existing brand identity and behavior.
-3. Apply the glass only to top-level surfaces, with calm flat inner controls and separators.
-4. Verify all states (hover, focus, empty, error, disabled), keyboard navigation, 200% zoom, narrow screens and long translated copy.
-5. Render and inspect actual screens before declaring the redesign complete. Use local/system serif fallbacks unless you have separately licensed fonts.
+## Review at the breakpoint
 
-The sample uses a CSS-only material approximation; no optical refraction shaders, proprietary effects or animations are included. It is not an admin dark-theme system. Accessibility depends on actual content and rendered contrast; the sample is not an accessibility certification.
+| Environment | Check |
+| --- | --- |
+| 1440 px | Navigation and content line up, with a bounded reading width. |
+| 768 px and 760 px | At 768 px the shell retains two columns. At 760 px and below navigation enters normal flow and `.ed-grid` stacks. |
+| 390 px, 200% zoom or longer translations | Controls wrap without obscuring labels, actions or keyboard focus. |
+| Reduced transparency, increased contrast and forced colors | Check opaque backgrounds, borders and focus rings. Recheck readability, errors and disabled states using final content. |
 
-## Files
+## Use with a coding agent
 
-- `editorial-ui-design/SKILL.md`: agent procedure and decision rules.
-- `editorial-ui-design/references/design-system.md`: token rationale, layout and component specifications.
-- `editorial-ui-design/references/acceptance.md`: review checklist.
-- `editorial-ui-design/assets/editorial.css`: scoped reusable CSS.
-- `editorial-ui-design/assets/demo.html`: self-contained example using synthetic content.
+Copy the inner [`editorial-ui-design/`](editorial-ui-design/) directory, including [`SKILL.md`](editorial-ui-design/SKILL.md), `assets/` and `references/`, into the target project’s `.agents/skills/`. For user-wide installation, use `~/.agents/skills/`. Try this request in Codex.
 
-MIT licensed. See [LICENSE](LICENSE).
+> $editorial-ui-design Preserve our existing form behavior. Adapt navigation and settings groups to this design, then check long labels and keyboard focus at 390, 760, 768 and 1440 px.
+
+## License
+
+[MIT](LICENSE).
