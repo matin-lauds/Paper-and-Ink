@@ -7,7 +7,7 @@ Paper & Ink is a light design system for settings, personal workspaces, and cont
 ## Preview Paper & Ink
 
 ```sh
-git clone https://github.com/matin-lauds/editorial-ui-design.git
+git clone https://github.com/matin-lauds/Paper-and-Ink.git editorial-ui-design
 cd editorial-ui-design
 ```
 
