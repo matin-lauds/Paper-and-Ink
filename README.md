@@ -1,77 +1,75 @@
-# 编辑式界面设计
+# Editorial UI Design
 
-**简体中文** · [English](README.en.md)
+Paper & Ink is a light design system for settings, personal workspaces, and content management. Serif headings and fine rules separate sections. A narrow text column keeps each explanation close to its control.
 
-一套适用于设置页、个人工作区和内容管理页的浅色网页设计规范。示例用衬线标题、窄幅正文、轻量分隔线和留白区分层级，让读者能先找到分区，再看清每项设置的说明和操作。
+[Sample markup](editorial-ui-design/assets/demo.html) · [Stylesheet](editorial-ui-design/assets/editorial.css) · [Design system](editorial-ui-design/references/design-system.md) · [Acceptance checklist](editorial-ui-design/references/acceptance.md)
 
-[示例页面源码](editorial-ui-design/assets/demo.html) · [样式表](editorial-ui-design/assets/editorial.css) · [设计规范](editorial-ui-design/references/design-system.md) · [验收清单](editorial-ui-design/references/acceptance.md)
-
-## 预览 Paper & Ink
+## Preview Paper & Ink
 
 ```sh
 git clone https://github.com/matin-lauds/editorial-ui-design.git
 cd editorial-ui-design
 ```
 
-直接打开 `editorial-ui-design/assets/demo.html`。示例只使用 HTML 与 CSS，无需构建、JavaScript、外部字体或设计服务。页面使用虚构的工作区和原生控件，未接入偏好保存服务。
+Open `editorial-ui-design/assets/demo.html` directly. The example uses HTML and CSS with system fonts. It requires no build, JavaScript or external service. The workspace is fictional and the controls have no persistence layer.
 
-- 用 Tab 聚焦 **Skip to content**，按 Enter 跳过导航。通过 **Adjust preferences** 定位到设置区域。
-- 在 **Reading layout** 中切换选项，再勾选 **Weekly summary**。可观察控件的焦点和对齐方式，选项不会改变真实账户。
-- 缩窄窗口，观察侧栏、双列内容和行尾操作如何调整。关闭透明效果后，文字层级和可点击区域应依然清楚。
+- Tab to **Skip to content** and press Enter to bypass navigation. Follow **Adjust preferences** to the settings group.
+- Change **Reading layout** and toggle **Weekly summary**. Inspect focus and alignment. These controls have no effect on a real account.
+- Narrow the window and observe how navigation, paired cards and trailing actions adapt. With transparency disabled, headings and controls should remain easy to distinguish.
 
-## 复用一组设置
+## Reuse a settings group
 
-把 [editorial.css](editorial-ui-design/assets/editorial.css) 放到示例 HTML 同一目录，或按项目路径修改 `href`。将 `.editorial` 加在外层容器上，内部再使用 `ed-` 组件类。
+Place [editorial.css](editorial-ui-design/assets/editorial.css) next to the example HTML or adjust the stylesheet path. Put `.editorial` on the outer container and use the `ed-` classes inside it.
 
 ```html
 <link rel="stylesheet" href="./editorial.css">
-<main class="editorial" lang="zh-CN">
+<main class="editorial" lang="en">
   <section class="ed-card" aria-labelledby="reading">
-    <h2 id="reading">阅读偏好</h2>
+    <h2 id="reading">Reading preferences</h2>
     <div class="ed-row">
-      <label for="spacing">段落间距</label>
+      <label for="spacing">Paragraph spacing</label>
       <select class="ed-field" id="spacing">
-        <option>舒适</option>
-        <option>紧凑</option>
+        <option>Comfortable</option>
+        <option>Compact</option>
       </select>
     </div>
     <div class="ed-row">
-      <label for="weekly">接收每周摘要</label>
+      <label for="weekly">Receive a weekly summary</label>
       <input id="weekly" type="checkbox">
     </div>
   </section>
 </main>
 ```
 
-相邻的 `.ed-row` 自动添加细分隔线。多组设置可放入 `.ed-stack`，并列内容使用 `.ed-grid`。保存、错误恢复及禁用状态仍由宿主应用管理。
+Adjacent `.ed-row` elements get a fine divider. Use `.ed-stack` for successive groups and `.ed-grid` for paired cards. The application handles saving, recovery from errors and disabled states.
 
-## 设计参数
+## Design values
 
-| 层次 | 默认值与用途 |
+| Layer | Default and purpose |
 | --- | --- |
-| 文字 | Times New Roman 搭配中文宋体回退。正文 16 px，主标题 32–40 px，分区标题 20 px。 |
-| 色彩 | `--ed-canvas` 为 `#F5F6F8`，`--ed-ink` 为 `#2E3036`，强调色 `#22242A`，次级文字 `#566163`。 |
-| 导航与正文 | `.ed-shell` 使用 224 px 导航栏、28 px 栏间距和最大 1060 px 的内容列。 |
-| 圆角与间距 | 导航 30 px，卡片 26 px，表单控件 14 px。`--ed-gap` 和 `--ed-padding` 随视口宽度变化。 |
-| 背景材质 | 先提供实色底，浏览器支持时再启用半透明背景与模糊。高光与阴影集中在外层，内部用间距和分隔线分组。 |
+| Typography | Times New Roman with Chinese serif fallbacks. Body text is 16 px, page headings 32–40 px and section headings 20 px. |
+| Color | `--ed-canvas` is `#F5F6F8`, `--ed-ink` is `#2E3036`, strong text is `#22242A` and secondary text is `#566163`. |
+| Navigation and content | `.ed-shell` uses a 224 px navigation column, a 28 px gap and a content column capped at 1060 px. |
+| Geometry | Navigation, cards and fields use 30, 26 and 14 px radii respectively. `--ed-gap` and `--ed-padding` adapt to viewport width. |
+| Surfaces | Solid backgrounds work by default. Supporting browsers add translucency and blur. Keep highlights on outer surfaces and use spacing and dividers inside. |
 
-接入已有品牌时，优先在 `.editorial` 上覆盖 `--ed-` 变量。保留原有控件语义、事件和数据绑定，避免在卡片内重复叠加背景模糊。若替换系统字体，请确认字体许可。
+Override `--ed-` variables on `.editorial` to match an existing brand. Preserve native semantics, event handlers and data bindings. Avoid stacking blur inside cards and verify font licenses before introducing new typefaces.
 
-## 适配验收
+## Review at the breakpoint
 
-| 环境 | 检查重点 |
+| Environment | Check |
 | --- | --- |
-| 1440 px | 导航与主栏对齐，正文不会随窗口无限拉宽。 |
-| 768 px 与 760 px | 前者仍为双栏框架。宽度 ≤ 760 px 时导航回到文档流，`.ed-grid` 也切为单列。 |
-| 390 px、200% 缩放或较长译文 | 标题与控件可换行，键盘焦点清楚，操作区域可见。 |
-| 减少透明度、增强对比度、强制颜色 | 检查实色回退、边框和焦点轮廓。对最终内容重新验证可读性、错误提示与禁用状态。 |
+| 1440 px | Navigation and content line up, with a bounded reading width. |
+| 768 px and 760 px | At 768 px the shell retains two columns. At 760 px and below navigation enters normal flow and `.ed-grid` stacks. |
+| 390 px, 200% zoom or longer translations | Controls wrap without obscuring labels, actions or keyboard focus. |
+| Reduced transparency, increased contrast and forced colors | Check opaque backgrounds, borders and focus rings. Recheck readability, errors and disabled states using final content. |
 
-## 在编程助手中使用
+## Use with a coding agent
 
-将仓库内的 [`editorial-ui-design/`](editorial-ui-design/) 整个目录复制到目标项目的 `.agents/skills/`，保留 [`SKILL.md`](editorial-ui-design/SKILL.md)、`assets/` 和 `references/` 的相对位置。如需跨项目使用，可安装到 `~/.agents/skills/`。下面的示例可直接用于 Codex。
+Copy the inner [`editorial-ui-design/`](editorial-ui-design/) directory, including [`SKILL.md`](editorial-ui-design/SKILL.md), `assets/` and `references/`, into the target project’s `.agents/skills/`. For user-wide installation, use `~/.agents/skills/`. Try this request in Codex.
 
-> $editorial-ui-design 以现有设置页为基础，保留表单逻辑，按编辑式设计规范重排导航和设置组，在 390、760、768 和 1440 px 下检查长文本与键盘焦点。
+> $editorial-ui-design Preserve our existing form behavior. Adapt navigation and settings groups to this design, then check long labels and keyboard focus at 390, 760, 768 and 1440 px.
 
-## 许可证
+## License
 
-[MIT](LICENSE)。
+[MIT](LICENSE).

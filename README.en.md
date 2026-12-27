@@ -1,8 +1,6 @@
 # Editorial UI Design
 
-[简体中文](README.md) · **English**
-
-A light design system for preferences, personal workspaces and content management. Serif headings, a bounded reading column and fine dividers let readers scan sections before reading the description and control for each setting.
+Paper & Ink is a light design system for settings, personal workspaces, and content management. Serif headings and fine rules separate sections. A narrow text column keeps each explanation close to its control.
 
 [Sample markup](editorial-ui-design/assets/demo.html) · [Stylesheet](editorial-ui-design/assets/editorial.css) · [Design system](editorial-ui-design/references/design-system.md) · [Acceptance checklist](editorial-ui-design/references/acceptance.md)
 
