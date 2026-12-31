@@ -4,6 +4,12 @@ Use this Agent Skill to design light, editorial interfaces for settings and pers
 
 [Skill instructions](paper-and-ink/SKILL.md) · [Visual reference](#visual-reference) · [Noncommercial license](#license)
 
+## Visual reference
+
+![Paper and Ink workspace with sidebar navigation, reading preferences and a weekly summary control](paper-and-ink/references/preview.png)
+
+Open the [HTML sample](paper-and-ink/assets/demo.html) locally to try the navigation, layout and notification controls.
+
 ## Install the skill
 
 From the target project, use the [Skills CLI](https://github.com/vercel-labs/skills) with Node.js 22.20 or newer. Choose your agent when prompted.
@@ -24,13 +30,7 @@ In Codex, try the following prompt. In Claude Code, start it with `/paper-and-in
 
 Look for a scoped theme, native controls that retain their behavior and a report on desktop and mobile layouts.
 
-## Visual reference
-
-![Paper and Ink workspace with sidebar navigation, reading preferences and a weekly summary control](paper-and-ink/references/preview.png)
-
-Open the [HTML sample](paper-and-ink/assets/demo.html) locally to try the navigation, layout and notification controls.
-
-### Typography
+## Typography
 
 Set `--ed-font` on `.editorial`. The body is 16px with 1.52 line height, the page title scales from 32px to 40px and card headings are 17px. The font stack is `"Times New Roman", "Skill Tinos", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif`.
 
