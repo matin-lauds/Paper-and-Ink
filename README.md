@@ -101,6 +101,20 @@ Override `--ed-` variables on `.editorial` to match an existing brand. Preserve 
 | 390 px, 200% zoom or longer translations | Controls wrap without obscuring labels, actions or keyboard focus. |
 | Reduced transparency, increased contrast and forced colors | Check opaque backgrounds, borders and focus rings. Recheck readability, errors and disabled states using final content. |
 
+## GitHub Packages
+
+For projects that use npm, [configure GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages) with `read:packages`. Add this scope to your project’s `.npmrc` and keep credentials in your user configuration.
+
+~~~ini
+@matin-lauds:registry=https://npm.pkg.github.com
+~~~
+
+~~~sh
+npm install @matin-lauds/paper-and-ink
+~~~
+
+To install the skill manually, copy `node_modules/@matin-lauds/paper-and-ink/paper-and-ink/` into your agent’s skills directory. You can also [download a release ZIP](https://github.com/matin-lauds/Paper-and-Ink/releases) without registry credentials.
+
 ## License
 
 [Noncommercial License 1.0](LICENSE) · Copyright © 2026 Amireux ([@matin-lauds](https://github.com/matin-lauds)).
