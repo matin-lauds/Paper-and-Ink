@@ -1,27 +1,64 @@
-# Editorial UI Design
+# Paper & Ink
 
-Paper & Ink is a light design system for settings, personal workspaces, and content management. Serif headings and fine rules separate sections. A narrow text column keeps each explanation close to its control.
+Use this Agent Skill to design light, editorial interfaces for settings and personal workspaces. Serif headings and fine rules separate sections. Each explanation stays close to its control as the layout narrows.
 
-[Sample markup](editorial-ui-design/assets/demo.html) · [Stylesheet](editorial-ui-design/assets/editorial.css) · [Design system](editorial-ui-design/references/design-system.md) · [Acceptance checklist](editorial-ui-design/references/acceptance.md)
+[Skill instructions](paper-and-ink/SKILL.md) · [Visual reference](#visual-reference) · [Noncommercial license](#license)
+
+## Install the skill
+
+From the target project, use the [Skills CLI](https://github.com/vercel-labs/skills) with Node.js 22.20 or newer. Choose your agent when prompted.
+
+```sh
+npx skills add matin-lauds/Paper-and-Ink --skill paper-and-ink
+```
+
+For a specific agent, append `-a codex` or `-a claude-code`. To install manually, copy the whole [`paper-and-ink/`](paper-and-ink/) folder. Check for `.agents/skills/paper-and-ink/SKILL.md` in Codex or `.claude/skills/paper-and-ink/SKILL.md` in Claude Code. Other [compatible agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) may use a different directory. If upgrading from a differently named copy, disable it after verifying the new installation to avoid duplicate matches.
+
+The sample runs independently of your application. If your assistant can read local files but has no skill installer, ask it to read [SKILL.md](paper-and-ink/SKILL.md) and follow the linked references for your task.
+
+## Try it
+
+In Codex, try the following prompt. In Claude Code, start it with `/paper-and-ink` instead.
+
+> $paper-and-ink Apply Paper & Ink to the preferences screen. Keep our save behavior and form bindings. Check long labels, keyboard focus and the layout on either side of 760 px.
+
+Look for a scoped theme, native controls that retain their behavior and a report on desktop and mobile layouts.
+
+## Visual reference
+
+![Paper and Ink workspace with sidebar navigation, reading preferences and a weekly summary control](paper-and-ink/references/preview.png)
+
+Open the [HTML sample](paper-and-ink/assets/demo.html) locally to try the navigation, layout and notification controls.
+
+### Typography
+
+Set `--ed-font` on `.editorial`. The body is 16px with 1.52 line height, the page title scales from 32px to 40px and card headings are 17px. The font stack is `"Times New Roman", "Skill Tinos", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif`.
+
+The [local stylesheet](paper-and-ink/assets/fonts/tinos.css) maps the bundled Latin Tinos Regular to 400 and Bold to 600–700. Keep the `fonts/` directory intact. Other families use the fonts available on the device.
+
+## Demo files and guides
+
+[Sample markup](paper-and-ink/assets/demo.html) · [Stylesheet](paper-and-ink/assets/editorial.css) · [Design system](paper-and-ink/references/design-system.md) · [Acceptance checklist](paper-and-ink/references/acceptance.md)
 
 ## Preview Paper & Ink
 
 ```sh
-git clone https://github.com/matin-lauds/Paper-and-Ink.git editorial-ui-design
-cd editorial-ui-design
+git clone https://github.com/matin-lauds/Paper-and-Ink.git
+cd Paper-and-Ink
 ```
 
-Open `editorial-ui-design/assets/demo.html` directly. The example uses HTML and CSS with system fonts. It requires no build, JavaScript or external service. The workspace is fictional and the controls have no persistence layer.
+Open `paper-and-ink/assets/demo.html` directly. The example uses HTML, CSS and local fonts. It requires no build, JavaScript or external service. The workspace is fictional and the controls have no persistence layer.
 
 - Tab to **Skip to content** and press Enter to bypass navigation. Follow **Adjust preferences** to the settings group.
-- Change **Reading layout** and toggle **Weekly summary**. Inspect focus and alignment. These controls have no effect on a real account.
+- Change **Reading layout** and toggle **Weekly summary**. Check the compact spacing, focus and active navigation as you follow the section links. These controls have no effect on a real account.
 - Narrow the window and observe how navigation, paired cards and trailing actions adapt. With transparency disabled, headings and controls should remain easy to distinguish.
 
 ## Reuse a settings group
 
-Place [editorial.css](editorial-ui-design/assets/editorial.css) next to the example HTML or adjust the stylesheet path. Put `.editorial` on the outer container and use the `ed-` classes inside it.
+Copy the [fonts folder](paper-and-ink/assets/fonts/) and place [editorial.css](paper-and-ink/assets/editorial.css) next to the example HTML or adjust the stylesheet path. Put `.editorial` on the outer container and use the `ed-` classes inside it.
 
 ```html
+<link rel="stylesheet" href="./fonts/tinos.css">
 <link rel="stylesheet" href="./editorial.css">
 <main class="editorial" lang="en">
   <section class="ed-card" aria-labelledby="reading">
@@ -47,7 +84,7 @@ Adjacent `.ed-row` elements get a fine divider. Use `.ed-stack` for successive g
 
 | Layer | Default and purpose |
 | --- | --- |
-| Typography | Times New Roman with Chinese serif fallbacks. Body text is 16 px, page headings 32–40 px and section headings 20 px. |
+| Typography | Card headings are 17px. Section labels use 18px and supporting copy uses 14px. |
 | Color | `--ed-canvas` is `#F5F6F8`, `--ed-ink` is `#2E3036`, strong text is `#22242A` and secondary text is `#566163`. |
 | Navigation and content | `.ed-shell` uses a 224 px navigation column, a 28 px gap and a content column capped at 1060 px. |
 | Geometry | Navigation, cards and fields use 30, 26 and 14 px radii respectively. `--ed-gap` and `--ed-padding` adapt to viewport width. |
@@ -64,12 +101,10 @@ Override `--ed-` variables on `.editorial` to match an existing brand. Preserve 
 | 390 px, 200% zoom or longer translations | Controls wrap without obscuring labels, actions or keyboard focus. |
 | Reduced transparency, increased contrast and forced colors | Check opaque backgrounds, borders and focus rings. Recheck readability, errors and disabled states using final content. |
 
-## Use with a coding agent
-
-Copy the inner [`editorial-ui-design/`](editorial-ui-design/) directory, including [`SKILL.md`](editorial-ui-design/SKILL.md), `assets/` and `references/`, into the target project’s `.agents/skills/`. For user-wide installation, use `~/.agents/skills/`. Try this request in Codex.
-
-> $editorial-ui-design Preserve our existing form behavior. Adapt navigation and settings groups to this design, then check long labels and keyboard focus at 390, 760, 768 and 1440 px.
-
 ## License
 
-[MIT](LICENSE).
+[Noncommercial License 1.0](LICENSE) · Copyright © 2026 Amireux ([@matin-lauds](https://github.com/matin-lauds)).
+
+You may install, use, adapt and share this version for noncommercial purposes under the license. **Commercial use requires prior written permission.** Contact [@matin-lauds](https://github.com/matin-lauds) with the intended use, distribution and duration. Earlier versions retain their original terms.
+
+The bundled [Tinos](https://fontsource.org/fonts/tinos) files from `@fontsource/tinos` 6.0.2 retain their separate [SIL Open Font License 1.1](paper-and-ink/assets/fonts/OFL.txt).

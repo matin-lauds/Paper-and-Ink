@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper & Ink"
+  short_description: "Bright serif interfaces with refined glass surfaces"
+  default_prompt: "Use $paper-and-ink to refine this application with a coherent light editorial design."

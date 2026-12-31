@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace preferences · Paper &amp; Ink</title>
+<link rel="stylesheet" href="./fonts/tinos.css">
+<link rel="stylesheet" href="editorial.css">
+<style>
+/* The static preview follows the URL fragment. Bind aria-current to real routes in an app. */
+.editorial:not(:has(#preferences:target,#details:target,#notifications:target)) .ed-link[href="#overview"],
+.editorial:has(#preferences:target) .ed-link[href="#preferences"],
+.editorial:has(#details:target) .ed-link[href="#details"],
+.editorial:has(#notifications:target) .ed-link[href="#notifications"] {
+  background:var(--ed-selected);color:var(--ed-strong);font-weight:700
+}
+.editorial:has(#layout option[value="Compact"]:checked) {
+  --ed-gap:12px;--ed-padding:16px;--ed-row-pad:8px
+}
+</style>
+</head>
+<body class="editorial">
+<a class="ed-skip" href="#content">Skip to content</a>
+<div class="ed-shell">
+  <aside class="ed-nav">
+    <p class="ed-brand">Paper &amp; Ink</p>
+    <nav aria-label="Workspace navigation">
+      <ul class="ed-nav-list">
+        <li><a class="ed-link" href="#overview"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>Overview</a></li>
+        <li><a class="ed-link" href="#preferences"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4m4 0h8M4 12h9m4 0h3M4 18h4m4 0h8"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>Preferences</a></li>
+        <li><a class="ed-link" href="#details"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg>Details</a></li>
+        <li><a class="ed-link" href="#notifications"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 6 2 6 2 7H3c0-1 2-1 2-7M10 20q2 3 4 0"/></svg>Notifications</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main id="content" class="ed-main" tabindex="-1">
+    <header class="ed-heading" id="overview" tabindex="-1"><h1>Workspace preferences</h1></header>
+    <div class="ed-stack">
+      <section class="ed-card ed-card-group">
+        <div class="ed-row">
+          <span class="ed-avatar" aria-hidden="true">R</span>
+          <div class="ed-copy"><h2>Reading room</h2><p class="ed-muted">Sample workspace · Changes stay in this preview.</p></div>
+          <a class="ed-button ed-primary" href="#preferences">Adjust preferences</a>
+        </div>
+      </section>
+      <section id="preferences" class="ed-grid" aria-label="Preferences" tabindex="-1">
+        <div class="ed-card ed-card-group">
+          <div class="ed-row">
+            <svg class="ed-icon ed-icon-tile" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+            <div class="ed-copy"><h2><label for="layout">Reading layout</label></h2><p class="ed-muted">Space between rows</p></div>
+            <select id="layout" class="ed-field"><option value="Comfortable">Comfortable</option><option value="Compact">Compact</option></select>
+          </div>
+        </div>
+        <div class="ed-card ed-card-group">
+          <div class="ed-row">
+            <svg class="ed-icon ed-icon-tile" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg>
+            <div class="ed-copy"><h2>Display language</h2><p class="ed-muted">Menus and labels</p></div>
+            <span class="ed-muted">English</span>
+          </div>
+        </div>
+      </section>
+      <section class="ed-grid ed-tiles" aria-label="Workspace details" id="details" tabindex="-1">
+        <div class="ed-card">
+          <svg class="ed-icon ed-icon-tile" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3m3 0h2"/></svg>
+          <h2>Calendar</h2><p class="ed-muted">Week starts on Monday</p>
+        </div>
+        <div class="ed-card">
+          <svg class="ed-icon ed-icon-tile" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h16v4M12 4v16M8 20h8"/></svg>
+          <h2>Typography</h2><p class="ed-muted">Serif · Standard size</p>
+        </div>
+        <div class="ed-card">
+          <svg class="ed-icon ed-icon-tile" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-5-7 5Z"/></svg>
+          <h2>Reading list</h2><p class="ed-muted">Newest items first</p>
+        </div>
+        <div class="ed-card">
+          <svg class="ed-icon ed-icon-tile" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3ZM12 11v6m-3-3 3 3 3-3"/></svg>
+          <h2>Archive</h2><p class="ed-muted">Organized by month</p>
+        </div>
+      </section>
+      <section id="notifications" tabindex="-1">
+        <h2 class="ed-section-title">Notifications</h2>
+        <div class="ed-grid">
+          <div class="ed-card ed-card-group">
+            <div class="ed-row">
+              <svg class="ed-icon ed-icon-tile" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+              <div class="ed-copy"><h3><label for="weekly">Weekly summary</label></h3><p class="ed-muted">A digest of saved articles</p></div>
+              <label class="ed-check"><input id="weekly" type="checkbox"></label>
+            </div>
+          </div>
+          <div class="ed-card ed-card-group">
+            <div class="ed-row">
+              <svg class="ed-icon ed-icon-tile" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 1M3 6l4-3m10 0 4 3"/></svg>
+              <div class="ed-copy"><h3><label for="reminders">Reading reminders</label></h3><p class="ed-muted">A daily prompt to resume reading</p></div>
+              <label class="ed-check"><input id="reminders" type="checkbox" checked></label>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="ed-card ed-actions">
+        <a class="ed-button" href="#overview">Back to overview</a>
+        <button type="button" class="ed-button" disabled>Unavailable action</button>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
